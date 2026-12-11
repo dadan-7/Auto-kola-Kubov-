@@ -28,3 +28,5 @@ const inviteLink=/(?:^|[&#?])type=(invite|recovery)(?:&|$)/.test(location.hash+l
 logout.onclick=async()=>{try{await result(db.auth.signOut());profile=null;moveId=null;login()}catch(e){error(e)}};
 (async()=>{const {data:{session},error:err}=await db.auth.getSession();if(err)throw err;if(inviteLink&&session)passwordSetup();else if(inviteLink&&!session){login();error(Error("Pozvánka je neplatná nebo vypršela."))}else await load()})().catch(error);
 </script></html>
+
+<!-- Autoškola Kubový v1.1 -->
